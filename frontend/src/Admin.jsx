@@ -113,7 +113,9 @@ export default function Admin() {
 
   function saveMedicine(e) {
     e.preventDefault();
-    run(async () => {
+    const btn = e.nativeEvent.submitter;
+if (btn) { btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 5000); }
+run(async () => {
       const saved = await api(editId ? `/medicines/${editId}` : "/medicines", editId ? "PUT" : "POST", form);
 await api(`/medicines/${saved.id}/phone`, "PUT", { phone: form.phone || "" });
       reset();
