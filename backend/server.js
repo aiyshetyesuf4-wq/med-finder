@@ -141,6 +141,30 @@ app.put("/api/medicines/:id/phone", requireAdmin, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+// Email the admin when a new request is saved
+app.post("/api/requests", (req, res, next) => {
+  res.on("finish", async () => {
+    const { BREVO_API_KEY, MAIL_FROM, MAIL_TO } = process.env;
+    if (res.statusCode !== 201 || !BREVO_API_KEY || !MAIL_FROM || !MAIL_TO) return;
+    const b = req.body;
+    try {
+      const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "api-key": BREVO_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sender: { name: "Med Finder", email: MAIL_FROM },
+          to: [{ email: MAIL_TO }],
+          subject: "New medicine request",
+          textContent: `Medicine: ${b.medicine_name}\nName: ${b.patient_name}\nContact: ${b.contact_info}\nNotes: ${b.notes || "-"}`,
+        }),
+      });
+      if (!r.ok) console.error("Email failed:", r.status, await r.text());
+    } catch (err) {
+      console.error("Email failed:", err.message);
+    }
+  });
+  next();
+});
 app.get("/api/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
