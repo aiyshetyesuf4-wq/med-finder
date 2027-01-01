@@ -37,7 +37,18 @@ function read(store, key) {
 }
 
 export default function Admin() {
-  const t = TEXT[read("localStorage", "lang") === "en" ? "en" : "am"];
+  const [lang, setLang] = useState(() => (read("localStorage", "lang") === "en" ? "en" : "am"));
+  const t = TEXT[lang];
+  const switchLang = () => {
+    const next = lang === "am" ? "en" : "am";
+    setLang(next);
+    try { localStorage.setItem("lang", next); } catch { /* storage is not available */ }
+  };
+  const langButton = (
+    <button type="button" className="small" onClick={switchLang}>
+      {lang === "am" ? "English" : "\u12a0\u121b\u122d\u129b"}
+    </button>
+  );
   const [token, setToken] = useState(() => read("sessionStorage", "token"));
   const [password, setPassword] = useState("");
   const [tab, setTab] = useState("meds");
@@ -146,7 +157,7 @@ await api(`/medicines/${saved.id}/phone`, "PUT", { phone: form.phone || "" });
     return (
       <div className="wrap">
         <section className="request">
-          <h2>🔒 {t.title}</h2>
+          <h2>🔒 {t.title}</h2>{langButton}
           <form onSubmit={login}>
             <input type="password" placeholder={t.password} value={password}
               onChange={(e) => setPassword(e.target.value)} required />
@@ -162,7 +173,7 @@ await api(`/medicines/${saved.id}/phone`, "PUT", { phone: form.phone || "" });
   return (
     <div>
       <nav className="nav">
-        <span className="logo">⚙️ {t.title}</span>
+        <span className="logo">⚙️ {t.title}</span>{langButton}
         <div className="actions">
           <a href="#">{t.back}</a>
           <button type="button" className="small" onClick={() => saveToken("")}>{t.logout}</button>
