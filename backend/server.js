@@ -17,6 +17,7 @@ const pool = new Pool({
   ssl: { rejectUnauthorized: false },
 });
 
+app.set("trust proxy", 1);
 app.use(cors());
 app.use(express.json());
 
