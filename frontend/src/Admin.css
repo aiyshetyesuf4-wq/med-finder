@@ -3,3 +3,52 @@
 .list { margin-top: 32px; }
 .request select { width: 100%; padding: 12px 14px; border: 1px solid #cfe3e0; border-radius: 10px; background: #fff; color: #12302d; font: inherit; }
 .request input.check { width: auto; }
+
+/* ===== Login page design ===== */
+#root > div.wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  background: linear-gradient(-45deg, #0f172a, #134e4a, #1e3a8a, #312e81);
+  background-size: 300% 300%;
+  animation: loginFlow 14s ease infinite;
+}
+@keyframes loginFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+#root > div.wrap::before, #root > div.wrap::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: loginFloat 8s ease-in-out infinite alternate;
+}
+#root > div.wrap::before { width: 320px; height: 320px; top: -80px; left: -60px; background: rgba(245,158,11,.35); }
+#root > div.wrap::after { width: 380px; height: 380px; bottom: -120px; right: -80px; background: rgba(16,185,129,.35); animation-delay: -4s; }
+@keyframes loginFloat { to { transform: translate(40px, 40px) scale(1.15); } }
+
+#root > div.wrap .request {
+  position: relative;
+  z-index: 1;
+  max-width: 400px;
+  padding: 40px 32px;
+  color: #fff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 60px rgba(0,0,0,.4);
+  animation: loginIn .8s ease backwards;
+}
+@keyframes loginIn { from { opacity: 0; transform: translateY(40px) scale(.95); } }
+
+#root > div.wrap .request h2 { font-size: 1.6rem; margin-bottom: 12px; }
+#root > div.wrap .request input { padding: 14px 18px; border: 2px solid transparent; border-radius: 12px; text-align: center; }
+#root > div.wrap .request input:focus { outline: none; border-color: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,.3); }
+#root > div.wrap .send { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #1f2937; border-radius: 12px; font-size: 1.05rem; transition: transform .2s, box-shadow .2s; }
+#root > div.wrap .send:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(245,158,11,.5); }
+#root > div.wrap a { color: #fde68a; }
+#root > div.wrap .msg.bad { color: #fecaca; }
+
+@media (prefers-reduced-motion: reduce) {
+  #root > div.wrap, #root > div.wrap::before, #root > div.wrap::after, #root > div.wrap .request { animation: none; }
+}
